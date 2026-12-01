@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+ <control
+    namespace="CRMControlsRecordTimerV1"
+    constructor="RecordTimer"
+    version="1.0.2"
+    display-name-key="Record Timer"
+    description-key="CRM Record Timer"
+    control-type="standard">   <!--external-service-usage node declares whether this 3rd party PCF control is using external service or not, if yes, this control will be considered as premium and please also add the external domain it is using.
+    If it is not using any external service, please set the enabled="false" and DO NOT add any domain below. The "enabled" will be false by default.
+    Example1:
+      <external-service-usage enabled="true">
+        <domain>www.Microsoft.com</domain>
+      </external-service-usage>
+    Example2:
+      <external-service-usage enabled="false">
+      </external-service-usage>
+    -->
+    <external-service-usage enabled="false">
+      <!--UNCOMMENT TO ADD EXTERNAL DOMAINS
+      <domain></domain>
+      <domain></domain>
+      -->
+    </external-service-usage>
+    <!-- property node identifies a specific, configurable piece of data that the control expects from CDS -->
+<property name="timerState" display-name-key="Timer State" description-key="Bound JSON timer state" of-type="Multiple" usage="bound" required="true" />
+<property name="createdOn" display-name-key="Created On" description-key="Creation date from the form" of-type="DateAndTime.DateAndTime" usage="input" required="true" />
+<property name="tableLogicalName" display-name-key="Table Logical Name" description-key="Dataverse table logical name" of-type="SingleLine.Text" usage="input" required="true" />
+<property name="stopStatusLogicalName" display-name-key="Stop Choice Column" description-key="Choice logical name updated on Stop" of-type="SingleLine.Text" usage="input" required="true" />
+<property name="stopChoiceValue" display-name-key="Stop Choice Value" description-key="Numeric choice option value" of-type="Whole.None" usage="input" required="true" />
+<property name="completionBooleanLogicalName" display-name-key="Completion Boolean Column" description-key="Yes No logical name updated at threshold" of-type="SingleLine.Text" usage="input" required="true" />
+<property name="completionHours" display-name-key="Completion Hours" description-key="Required elapsed hours" of-type="Decimal" usage="input" required="true" />
+
+    <!--
+      Property node's of-type attribute can be of-type-group attribute.
+      Example:
+      <type-group name="numbers">
+        <type>Whole.None</type>
+        <type>Currency</type>
+        <type>FP</type>
+        <type>Decimal</type>
+      </type-group>
+      <property name="sampleProperty" display-name-key="Property_Display_Key" description-key="Property_Desc_Key" of-type-group="numbers" usage="bound" required="true" />
+    -->
+    <resources>
+      <code path="index.ts" order="1"/>
+      <css path="css/TimerControl.css" order="1" />
+      <!-- UNCOMMENT TO ADD MORE RESOURCES
+      <css path="css/RecordTimer.css" order="1" />
+      <resx path="strings/RecordTimer.1033.resx" version="1.0.0" />
+      -->
+    </resources>
+    <feature-usage>
+  <uses-feature name="WebAPI" required="true" />
+</feature-usage>
+    <!-- UNCOMMENT TO ENABLE THE SPECIFIED API
+    <feature-usage>
+      <uses-feature name="Device.captureAudio" required="true" />
+      <uses-feature name="Device.captureImage" required="true" />
+      <uses-feature name="Device.captureVideo" required="true" />
+      <uses-feature name="Device.getBarcodeValue" required="true" />
+      <uses-feature name="Device.getCurrentPosition" required="true" />
+      <uses-feature name="Device.pickFile" required="true" />
+      <uses-feature name="Utility" required="true" />
+      <uses-feature name="WebAPI" required="true" />
+    </feature-usage>
+    -->
+  </control>
+</manifest>

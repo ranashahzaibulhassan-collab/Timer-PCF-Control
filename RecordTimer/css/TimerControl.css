@@ -1,0 +1,143 @@
+/* RecordTimer Field PCF — Dynamics 365 / Fluent-inspired styling */
+.crm-timer-card {
+    --rt-text: #242424;
+    --rt-muted: #616161;
+    --rt-border: #e0e0e0;
+    --rt-surface: #ffffff;
+    --rt-soft: #f8f9fb;
+    --rt-primary: #0f6cbd;
+    --rt-primary-hover: #115ea3;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 560px;
+    padding: 20px 22px;
+    border: 1px solid var(--rt-border);
+    border-radius: 12px;
+    background: var(--rt-surface);
+    color: var(--rt-text);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.crm-timer-card *, .crm-timer-card *::before, .crm-timer-card *::after {
+    box-sizing: border-box;
+}
+
+.crm-timer-title {
+    margin: 0 0 14px;
+    color: var(--rt-text);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.crm-timer-display {
+    padding: 15px 10px 6px;
+    color: #133a63;
+    font-size: clamp(32px, 7vw, 46px);
+    font-weight: 650;
+    letter-spacing: 1.5px;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.crm-timer-start-time {
+    margin: 4px 0 12px;
+    color: var(--rt-muted);
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.crm-timer-status {
+    display: table;
+    margin: 0 auto 16px;
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.crm-timer-status-idle {
+    color: #595959;
+    background: #f1f1f1;
+}
+
+.crm-timer-status-running {
+    color: #0b6a37;
+    background: #e4f5e9;
+}
+
+.crm-timer-status-paused {
+    color: #8a5800;
+    background: #fff1ce;
+}
+
+.crm-timer-status-stopped {
+    color: #9b2424;
+    background: #fde9e7;
+}
+
+.crm-timer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rt-border);
+}
+
+.crm-timer-btn {
+    min-height: 36px;
+    min-width: 92px;
+    padding: 8px 16px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: var(--rt-primary);
+    color: #ffffff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.crm-timer-btn:hover:not(:disabled) { background: var(--rt-primary-hover); }
+.crm-timer-btn:focus-visible { outline: 2px solid #0f6cbd; outline-offset: 3px; }
+.crm-timer-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.crm-timer-btn[hidden] { display: none !important; }
+
+.crm-timer-pause, .crm-timer-resume {
+    background: #ffffff;
+    border-color: #c8c8c8;
+    color: #242424;
+}
+
+.crm-timer-pause:hover:not(:disabled), .crm-timer-resume:hover:not(:disabled) {
+    background: #f4f4f4;
+}
+
+.crm-timer-stop { background: #b42318; }
+.crm-timer-stop:hover:not(:disabled) { background: #912018; }
+
+.crm-timer-message {
+    margin-top: 12px;
+    color: #a4262c;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+.crm-timer-message:empty { display: none; }
+
+@media (max-width: 420px) {
+    .crm-timer-card { padding: 16px 12px; }
+    .crm-timer-btn { min-width: 84px; flex: 1 1 auto; }
+    .crm-timer-actions { gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .crm-timer-btn { transition: none; }
+}
